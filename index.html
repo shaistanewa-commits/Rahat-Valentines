@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Rahat ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin:0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      text-align:center;
+      color:#333;
+      overflow-x:hidden;
+    }
+
+    .container {
+      max-width:800px;
+      margin:auto;
+      padding:40px 20px;
+    }
+
+    .card {
+      background:white;
+      border-radius:25px;
+      padding:30px;
+      margin:20px 0;
+      box-shadow:0 15px 35px rgba(0,0,0,0.25);
+      animation: fadeIn 1s ease;
+    }
+
+    h1 { color:#e91e63; }
+    h2 { color:#c2185b; }
+
+    button {
+      background:#e91e63;
+      color:white;
+      border:none;
+      padding:14px 20px;
+      margin:10px;
+      border-radius:14px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover { background:#c2185b; transform:scale(1.05); }
+
+    .hidden { display:none; }
+
+    input {
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      margin:10px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: red;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% {transform: translateY(-10px);}
+      100% {transform: translateY(100vh);}
+    }
+
+    img {
+      max-width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    pre {
+      text-align:left;
+      background:#f9f9f9;
+      padding:15px;
+      border-radius:10px;
+      overflow-x:auto;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="container" id="passwordPage">
+  <div class="card">
+    <h1>Private for Rahat 💌</h1>
+    <p>Enter the secret word</p>
+    <input type="password" id="passwordInput" placeholder="Password">
+    <br>
+    <button onclick="checkPassword()">Open ❤️</button>
+  </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div class="container hidden" id="mainContent">
+  <div class="card">
+    <h1>Happy Valentine Rahat ❤️</h1>
+    <p>From Shaista 💖</p>
+    <p>Choose something from my heart:</p>
+
+    <button onclick="showSection('reasons')">Reasons I Love You</button>
+    <button onclick="showSection('compliments')">Compliments</button>
+    <button onclick="showSection('jokes')">Our Jokes</button>
+    <button onclick="showSection('music')">Our Song</button>
+    <button onclick="showSection('surprise')">Surprise</button>
+    <button onclick="showSection('poem')">Poem</button>
+    <button onclick="showSection('memories')">Memories</button>
+    <button onclick="showSection('future')">Our Future</button>
+    <button onclick="showSection('prank')">Funny Prank</button>
+    <button onclick="showSection('python')">Funny Program</button>
+    <button onclick="showSection('countdown')">Love Countdown</button>
+  </div>
+
+  <!-- Other sections omitted for brevity -->
+
+  <div class="card hidden" id="prank">
+    <h2>Funny Prank 🐒</h2>
+    <p>Here’s a cheeky monkey just for you 😂</p>
+    <img src="https://copilot.microsoft.com/th/id/BCO.9cd1a36c-f707-47af-ac4a-b062cbf8e46b.png" alt="Funny monkey prank">
+    <p>Surprise! Even monkeys think you’re funny 🤣</p>
+  </div>
+
+  <div class="card hidden" id="python">
+    <h2>Funny Program 💻</h2>
+    <p>This is a secret Python program made just for you. Run it and laugh!</p>
+    <pre>
+# (previous funny program code here)
+    </pre>
+  </div>
+
+  <div class="card hidden" id="countdown">
+    <h2>Love Countdown ⏳💋</h2>
+    <p>This Python code counts down and showers you with kisses and hugs!</p>
+    <pre>
+import time
+import random
+
+def countdown_with_love():
+    kisses = ["💋", "😘", "😍"]
+    hugs = ["🤗", "🫂", "❤️"]
+
+    print("Countdown begint...")
+    for i in range(5, 0, -1):
+        print(f"{i}...")
+        love_line = "".join(random.choices(kisses + hugs, k=10))
+        print(love_line)
+        time.sleep(1)
+
+    print("BOOM! Je krijgt ALLE kisses en hugs 💋🤗💖")
+    print("".join((kisses + hugs) * 5))
+
+countdown_with_love()
+    </pre>
+    <p>💡 Tip: Kopieer dit in een Python-bestand en run het om een kusjes- en knuffel-explosie te krijgen!</p>
+  </div>
+</div>
+
+<script>
+function checkPassword(){
+  var pass = document.getElementById("passwordInput").value;
+  if(pass === "MYLOVE"){
+    document.getElementById("passwordPage").classList.add("hidden");
+    document.getElementById("mainContent").classList.remove("hidden");
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+function showSection(id){
+  var sections = ["reasons","compliments","jokes","music","surprise","poem","memories","future","prank","python","countdown"];
+  sections.forEach(function(sec){
+    document.getElementById(sec).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function launchConfetti(){
+  for(let i=0; i<30; i++){
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.background = ["#e91e63","#ffeb3b","#4caf50","#2196f3"][Math.floor(Math.random()*4)];
+    conf.style.animationDuration = (Math.random()*2+2)+"s";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
